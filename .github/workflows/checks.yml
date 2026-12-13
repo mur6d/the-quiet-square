@@ -1,0 +1,14 @@
+name: Verify trainer
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tools/check.cjs
+      - run: node tools/cache.cjs --check
+      - run: python3 tools/stockfish.py

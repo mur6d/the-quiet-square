@@ -1,0 +1,5 @@
+# Keep offline hashes reproducible across platforms.
+* -text
+vendor/engine.js binary
+*.png binary
+*.woff2 binary

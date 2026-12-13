@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Quiet Square</title>
+    <link rel="icon" href="icons/app-icon.svg" type="image/svg+xml" />
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        margin: 0;
+        height: 100svh;
+        background: #10141e;
+        color: #e7e8f4;
+        font:
+          24px Georgia,
+          serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="index.html">The Quiet Square</a>
+    <script>
+      /* The previous release used a cache-first worker at this address.
+   Wait for the new worker before asking that origin for index.html. */
+      async function launch() {
+        if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+          const sw = navigator.serviceWorker;
+          try {
+            const reg = await sw.register('./service-worker.js', { updateViaCache: 'none' });
+            const incoming = reg.installing || reg.waiting;
+            if (incoming && incoming.state !== 'activated') {
+              await new Promise((resolve) => {
+                const timer = setTimeout(resolve, 10000);
+                incoming.addEventListener('statechange', () => {
+                  if (['activated', 'redundant'].includes(incoming.state)) {
+                    clearTimeout(timer);
+                    resolve();
+                  }
+                });
+              });
+            }
+          } catch {}
+        }
+        location.replace('index.html');
+      }
+      launch();
+    </script>
+  </body>
+</html>

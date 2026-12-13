@@ -1,0 +1,1035 @@
+/* Study tools */
+.bookShelf,
+#coach {
+  display: flex;
+  flex-direction: column;
+  height: var(--height);
+  padding: 17px;
+  gap: 12px;
+  min-height: 0;
+}
+.bookShelf > *:not(#myLines),
+#coach > *:not(#strategy) {
+  flex: none;
+}
+.bookShelf .segment button {
+  flex: 1;
+  padding-inline: 6px;
+}
+.bookShelf .catalogHeading {
+  padding: 0;
+}
+#bookStats,
+.bookTools,
+.bookTitle,
+.bookFoot,
+.coachBar,
+.analysisMeta,
+.pvLead,
+.planCaption,
+.bookBar,
+.pvNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+.bookTools button,
+.bookBar button,
+.bookBar a,
+.bookFoot button,
+.bookFoot a,
+.bookLink {
+  font-size: 12px;
+  min-height: 37px;
+  padding: 6px 9px;
+}
+#bookStats button,
+.bookFoot button,
+.bookFoot a,
+#writeNotes {
+  color: var(--soft);
+  padding: 1px 4px;
+  min-height: 25px;
+  background: none;
+  border-color: transparent;
+  font-size: 12px;
+}
+#bookStats [aria-pressed='true'],
+.bookFoot a {
+  color: var(--accent);
+}
+#bookStats button[aria-pressed='true'] {
+  background: #b9b7f614;
+  padding: 4px 9px;
+  border-radius: 9px;
+}
+#myLines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.myLine {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 13px 12px;
+  flex: none;
+  text-align: left;
+}
+.myLine strong,
+.myLine span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.myLine strong {
+  font-weight: 590;
+  font-size: 14px;
+}
+.myLine span {
+  font: 11px Mono;
+  color: var(--soft);
+}
+.myLine small {
+  font-size: 11px;
+}
+.myLine b {
+  font-weight: 500;
+}
+.due {
+  color: #f8cd94;
+}
+.studiedTag {
+  color: var(--mint);
+}
+.emptyBook {
+  display: grid;
+  gap: 10px;
+  margin: auto 0;
+  text-align: center;
+  place-items: center;
+  padding: 14px 8px;
+  color: var(--soft);
+}
+.emptyBook p {
+  font-size: 13px;
+}
+.emptyBook svg {
+  color: var(--accent);
+}
+.bookTools button {
+  flex: 1;
+  white-space: nowrap;
+  padding-inline: 4px;
+}
+.bookTitle h1,
+.trainingDesk h1 {
+  overflow-wrap: anywhere;
+  max-height: 3.2em;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.bookTitle .icon {
+  flex: none;
+}
+#bookNote {
+  color: var(--soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.55;
+  max-height: 120px;
+}
+#bookNote:empty,
+#branches:empty {
+  display: none;
+}
+.bookEditor #history {
+  position: relative;
+}
+.bookEditor #recordHead {
+  min-height: 26px;
+}
+.bookEditor #recordHead button {
+  font-size: 12px;
+  min-height: 26px;
+  padding: 3px 9px;
+  color: var(--accent);
+}
+.bookEditor #recordHead button:hover {
+  color: var(--fg);
+}
+.bookEditor .record {
+  min-height: 119px;
+}
+#bookActions {
+  display: grid;
+  gap: 9px;
+}
+#bookActions .row a {
+  min-height: 43px;
+}
+#branches .eyebrow {
+  margin: 0 0 7px;
+  font-size: 10px;
+}
+.branchPills,
+.pvMoves {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.branchPills {
+  max-height: 88px;
+}
+.branchPills button {
+  font: 13px Mono;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 9px;
+}
+.bookForm {
+  display: grid;
+  gap: 13px;
+}
+.bookForm label {
+  display: grid;
+  gap: 7px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.bookForm input,
+.bookForm textarea {
+  display: block;
+  border: 1px solid var(--line);
+  background: #090e1a66;
+  color: var(--fg);
+  border-radius: 12px;
+  outline: none;
+  padding: 11px 12px;
+  font: 14px/1.5 DM;
+  resize: vertical;
+  width: 100%;
+  min-width: 0;
+}
+.bookForm input:focus,
+.bookForm textarea:focus {
+  border-color: #b7beef99;
+}
+.bookForm .primary,
+.bookForm p {
+  margin: 0;
+}
+.bookForm p:empty {
+  display: none;
+}
+.bookForm [role='alert'],
+#remove {
+  color: #f1b2b2;
+}
+.confirm {
+  margin-top: 18px;
+}
+.bookBar {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.bookBar .bookLink {
+  flex: 1;
+}
+#addLine {
+  display: grid;
+  gap: 7px;
+}
+#addLine .bookLink {
+  min-width: 0;
+}
+.savedLine {
+  color: var(--mint);
+  background: #97e4bc0d;
+  border-color: #97e4bc2b;
+}
+.trainingDesk.withCatalog,
+.myBook.withCatalog {
+  grid-template-columns: minmax(232px, 290px) minmax(0, var(--size)) minmax(293px, 340px);
+}
+#coach {
+  gap: 10px;
+}
+.coachTitle,
+.previewTag,
+.planTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+.coachTitle svg,
+.previewTag svg {
+  color: var(--mint);
+}
+.coachBar {
+  min-height: 30px;
+}
+#analysisToggle {
+  min-height: 30px;
+  height: 30px;
+  color: var(--accent);
+}
+.analysisMeta {
+  margin: 0 0 8px;
+}
+.analysisMeta small {
+  font-size: 11px;
+}
+#engineRows {
+  min-height: 30px;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+.analysisState {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--fg);
+}
+.analysisMeta small:first-child {
+  color: var(--mint);
+  font-weight: 550;
+}
+.pvRow {
+  padding: 6px 8px 7px;
+  border-radius: 12px;
+  border: 1px solid #bacafe17;
+  background: #0a102245;
+}
+.pvRow:first-of-type,
+.pvRow:has(.here) {
+  background: #abb4ff0e;
+}
+.pvRow:has(.here) {
+  border-color: #b8c4ff50;
+}
+.pvRow button,
+.pvLead b {
+  font: 12px/1.3 Mono;
+  padding: 2px 4px;
+  min-height: 23px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: #c7cede;
+}
+.pvLead {
+  justify-content: flex-start;
+  gap: 2px;
+}
+.pvRow button {
+  white-space: nowrap;
+  gap: 4px;
+  padding: 2px 3px;
+}
+.pvRow button span {
+  color: var(--soft);
+  font-size: 10px;
+}
+.pvLead button:first-child {
+  font-size: 14px;
+  color: #f4f4ff;
+  background: #afb8ff17;
+  font-weight: 550;
+  padding-inline: 6px;
+}
+.pvLead button:first-child span {
+  color: var(--accent);
+  font-size: 11px;
+}
+.pvLead b {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--mint);
+  padding-inline: 2px;
+}
+.pvMoves {
+  gap: 0 4px;
+}
+.pvPair {
+  display: inline-flex;
+}
+.pvMoves button {
+  font-size: 11px;
+  min-width: 0;
+  padding: 2px;
+}
+.pvMoves button[data-color='b'],
+.pvLead button:nth-child(2) {
+  color: #b5bdcf;
+}
+.pvRow button.here,
+.pvRow button:hover {
+  color: white;
+  background: #adbcff23;
+}
+.pvNav {
+  width: 100%;
+  justify-content: flex-start;
+}
+.pvNav button {
+  min-height: 33px;
+  padding: 3px 10px;
+}
+.pvNav button:last-child {
+  margin-left: auto;
+}
+#strategy {
+  flex: 1;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.planTitle {
+  background: none;
+  padding: 0 0 6px;
+  border: 0;
+  min-height: 30px;
+  color: #ebe9fd;
+  font-size: 15px;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
+.planTitle svg {
+  color: var(--accent);
+}
+.planTitle svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.planCaption {
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 11px;
+  flex-wrap: wrap;
+  margin: 5px 0 11px;
+  gap: 4px;
+}
+.planCaption b {
+  color: var(--mint);
+  font-weight: 550;
+}
+.planIdea,
+.personalNote {
+  margin: 11px 0 14px;
+}
+.planIdea small,
+.personalNote small {
+  display: block;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.planIdea.counter small {
+  color: #f2c78c;
+}
+#strategy p,
+.planIdea p,
+.personalNote p {
+  font-size: 13.5px;
+  line-height: 1.53;
+  color: #cbd2e0;
+}
+.personalNote p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.personalNote small {
+  color: var(--mint);
+}
+.planBoard {
+  max-width: min(248px, 34vh);
+}
+.targetSquare {
+  box-shadow: inset 0 0 0 4px #f4c05f;
+  background-image: linear-gradient(#fec24a77, #fec24a77) !important;
+}
+#modal h2 {
+  overflow-wrap: anywhere;
+}
+#modal .dialogHead {
+  align-items: flex-start;
+}
+#stay {
+  margin-top: 9px;
+}
+.trainingDesk #identity .goal {
+  overflow-wrap: anywhere;
+  max-height: 5.9em;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+@media (min-width: 1101px) and (max-width: 1230px) {
+  .trainingDesk.withCatalog,
+  .myBook.withCatalog {
+    grid-template-columns: 233px minmax(0, var(--size)) 295px;
+    gap: 16px;
+    padding-inline: 18px;
+  }
+  #coach,
+  .bookShelf {
+    padding: 12px;
+  }
+}
+@media (max-height: 790px) and (min-width: 761px) {
+  #coach {
+    padding: 13px 14px;
+    gap: 8px;
+  }
+  .pvRow {
+    padding: 4px 7px;
+  }
+  .analysisMeta {
+    margin-bottom: 1px;
+  }
+  #strategy {
+    padding-top: 9px;
+  }
+  #strategy p {
+    font-size: 13px;
+  }
+  .bookShelf {
+    gap: 8px;
+  }
+  #bookNote {
+    max-height: 74px;
+  }
+  .bookEditor .record {
+    min-height: 99px;
+  }
+  .libraryGrid .inspect {
+    padding-block: 16px;
+  }
+  .libraryGrid .diagram {
+    max-width: clamp(165px, 26svh, 225px);
+  }
+}
+@media (max-width: 1100px) {
+  .myBook.withCatalog .bookShelf .catalogHeading,
+  .myBook.withCatalog .bookShelf .search {
+    display: flex;
+  }
+  nav a {
+    padding-inline: 9px;
+  }
+  .myBook.withCatalog,
+  .trainingDesk.withCatalog {
+    grid-template-columns: minmax(0, var(--size)) minmax(292px, 324px);
+    --height: clamp(545px, calc(100svh - 122px), 710px);
+    padding-block: 20px;
+    column-gap: 19px;
+  }
+  #coach,
+  .bookShelf {
+    height: auto;
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+  }
+  #coach .coachBar {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  #engineRows {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  #strategy {
+    grid-row: 1/3;
+    grid-column: 2;
+    border: 0;
+    padding: 3px;
+    max-height: 307px;
+  }
+  #addLine {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+  .bookShelf {
+    grid-template-columns: 1fr 1.35fr;
+  }
+  .bookShelf .catalogHeading {
+    grid-column: 1;
+  }
+  .myBook.withCatalog .bookShelf .search {
+    min-width: 0;
+  }
+  #myLines {
+    grid-row: 1/6;
+    grid-column: 2;
+    max-height: 300px;
+  }
+  .bookShelf #addFrom {
+    grid-column: 1;
+  }
+}
+@media (max-width: 975px) {
+  nav a svg {
+    display: none;
+  }
+  nav a {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 760px) {
+  nav a {
+    font-size: 12px;
+    padding-inline: 2px;
+    gap: 4px;
+  }
+  .myBook.withCatalog,
+  .trainingDesk.withCatalog {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 10px 24px;
+  }
+  #desk.bookEditor {
+    display: flex;
+  }
+  #desk.bookEditor .record {
+    flex: 0 0 145px;
+  }
+  .bookShelf {
+    grid-template-columns: 1fr 1fr;
+    grid-row: 1;
+    padding: 12px;
+    gap: 9px;
+  }
+  .bookShelf .catalogHeading h2 {
+    font-size: 23px;
+  }
+  .bookShelf .segment button {
+    font-size: 12px;
+    padding-inline: 3px;
+    gap: 4px;
+  }
+  .bookShelf #newLine {
+    display: none;
+  }
+  .bookShelf .search {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .bookShelf #bookStats {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .bookShelf #myLines {
+    display: flex;
+    flex-direction: row;
+    grid-row: 3;
+    grid-column: 1/-1;
+    max-height: none;
+  }
+  .myLine {
+    flex: 0 0 187px;
+    padding: 9px 11px;
+  }
+  .emptyBook {
+    display: block;
+    padding: 8px 4px;
+  }
+  .emptyBook strong,
+  .emptyBook svg {
+    display: none;
+  }
+  .bookTools {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .bookShelf #addFrom {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .bookTools button,
+  .bookShelf #addFrom {
+    font-size: 11px;
+    white-space: normal;
+    padding-inline: 5px;
+  }
+  #coach {
+    grid-row: 2;
+    display: flex;
+    gap: 8px;
+    padding: 12px 15px;
+  }
+  #engineRows {
+    min-height: 0;
+  }
+  .pvRow {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 5px 6px;
+  }
+  #engineRows:has(.analysisMeta) {
+    min-height: 153px;
+  }
+  .pvRow .pvMoves button {
+    min-height: 26px;
+  }
+  .trainingDesk #coach {
+    gap: 6px;
+  }
+  .pvLead b {
+    font-size: 11px;
+  }
+  .pvMoves button {
+    padding: 2px 3px;
+  }
+  #strategy {
+    max-height: 160px;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  #strategy .planIdea,
+  #strategy .personalNote,
+  #strategy .planCaption {
+    display: none;
+  }
+  #strategy .planTitle {
+    padding: 0;
+    min-height: 28px;
+  }
+  #addLine {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  #addLine > * {
+    flex: 1;
+  }
+  .analysisMeta {
+    margin: 0;
+  }
+  .trainingDesk #desk {
+    grid-row: 3;
+  }
+}
+@media (max-width: 1100px) {
+  .pvLead {
+    display: contents;
+  }
+  .pvLead b {
+    order: 1;
+    flex-shrink: 0;
+  }
+  .pvMoves {
+    flex: 1;
+  }
+  .pvRow {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 410px) {
+  .pvMoves .pvPair + .pvPair {
+    display: none;
+  }
+  nav {
+    gap: 0;
+    padding: 3px;
+  }
+  nav a {
+    font-size: 11px;
+    min-height: 33px;
+  }
+  .bookShelf .disc {
+    display: none;
+  }
+  .pvNav button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 355px) {
+  nav a {
+    font-size: 10px;
+    letter-spacing: -0.25px;
+    padding-inline: 1px;
+  }
+  .bookShelf {
+    padding: 9px;
+    gap: 7px;
+  }
+  .bookShelf .catalogHeading h2 {
+    font-size: 21px;
+  }
+  .bookTools button svg,
+  .bookShelf #addFrom svg {
+    display: none;
+  }
+  .pvRow {
+    gap: 2px;
+  }
+  .pvLead button:first-child {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+}
+@media (min-width: 761px) {
+  .libraryGrid .inspect {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: calc(100svh - 187px);
+    min-height: 505px;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .libraryGrid .inspect .eyebrow,
+  .libraryGrid .inspect h2,
+  .libraryGrid .inspect p,
+  .libraryGrid .inspect .button,
+  .libraryGrid .inspect .bookBar {
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .libraryGrid .inspect .diagram {
+    margin: 4px auto 6px;
+    flex: none;
+    max-width: clamp(166px, calc(100svh - 552px), 285px);
+  }
+  .libraryGrid .inspect .notation {
+    min-height: 43px;
+  }
+}
+@media (min-width: 761px) and (max-height: 790px) {
+  .libraryPage {
+    padding-block: 17px;
+  }
+  .libraryTitle {
+    margin-bottom: 12px;
+  }
+  .libraryTitle h1 {
+    font-size: 35px;
+  }
+  .libraryGrid .inspect {
+    max-height: calc(100svh - 165px);
+  }
+}
+@media (max-width: 760px) {
+  .myBook .bookShelf {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #sides {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .myBook .bookShelf .search input {
+    font-size: 12px;
+  }
+  .bookTools {
+    grid-column: 1;
+    grid-row: 4;
+  }
+}
+.previewTag {
+  color: #dedafa;
+}
+#transfer {
+  color: var(--accent);
+  padding: 4px 8px;
+  min-height: 29px;
+  font-size: 11px;
+  gap: 5px;
+}
+.bookForm #backupFile {
+  display: none;
+}
+.bookForm #backupState {
+  color: var(--mint);
+}
+.bookForm #backupState:empty {
+  display: none;
+}
+@media (max-width: 1100px) {
+  #transfer {
+    padding: 4px;
+    min-width: 26px;
+  }
+  #transfer span {
+    display: none;
+  }
+  .bookShelf .catalogHeading {
+    gap: 3px;
+  }
+}
+.starterList {
+  display: grid;
+  width: 100%;
+  margin-top: 9px;
+  gap: 5px;
+  text-align: left;
+}
+.starterList a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #b8beff09;
+  padding: 9px 10px;
+}
+.starterList a:hover {
+  background: #b8beff17;
+}
+@media (min-width: 1101px) {
+  .liveAnalysis #engineRows {
+    min-height: 218px;
+  }
+  #engineRows {
+    align-items: start;
+  }
+  .liveAnalysis .analysisState {
+    margin: auto 0;
+  }
+}
+@media (max-width: 760px) {
+  .liveAnalysis #engineRows {
+    min-height: 157px;
+  }
+  .bookShelf .starterList {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .trainingDesk.withCatalog {
+    grid-template-rows: auto auto;
+    align-items: start;
+    row-gap: 12px;
+    --height: clamp(535px, calc(100svh - 135px), 750px);
+  }
+  .trainingDesk #desk,
+  .myBook #desk {
+    grid-column: 2;
+    grid-row: 1/3;
+    height: 100%;
+  }
+  .trainingDesk .arena {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: min(100%, calc(100svh - 410px));
+    min-width: min(100%, 340px);
+    width: 100%;
+    margin: auto;
+    justify-self: center;
+  }
+  .trainingDesk #coach {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 7px;
+    padding: 12px;
+  }
+  .trainingDesk #coach .coachBar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .trainingDesk #strategy {
+    grid-column: 2;
+    grid-row: 1;
+    max-height: 39px;
+    overflow: hidden;
+  }
+  .trainingDesk #strategy .planIdea,
+  .trainingDesk #strategy .personalNote,
+  .trainingDesk #strategy p,
+  .trainingDesk #strategy .planCaption {
+    display: none;
+  }
+  .trainingDesk #engineRows {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .trainingDesk #addLine {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  .trainingDesk .pvRow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 6px;
+  }
+  .trainingDesk .liveAnalysis #engineRows {
+    min-height: 152px;
+  }
+  .trainingDesk .analysisMeta {
+    margin-bottom: 0;
+  }
+  .myBook.withCatalog {
+    grid-template-columns: minmax(0, 1fr) 303px;
+    grid-template-rows: auto auto;
+    align-items: start;
+  }
+  .myBook .arena {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: clamp(320px, calc(100svh - 421px), 510px);
+    width: 100%;
+    justify-self: center;
+  }
+  .myBook #shelf {
+    grid-row: 2;
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 13px;
+    gap: 8px;
+  }
+  .myBook #shelf #myLines {
+    grid-row: 3;
+    grid-column: 1/-1;
+    flex-direction: row;
+    max-height: none;
+  }
+  .myBook .myLine {
+    flex: 0 0 180px;
+    padding: 9px;
+  }
+  .myBook #shelf .emptyBook {
+    display: block;
+    padding: 2px 0;
+  }
+  .myBook .emptyBook svg,
+  .myBook .emptyBook strong,
+  .myBook .starterList {
+    display: none;
+  }
+  .myBook #shelf #addFrom {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .myBook #shelf .bookTools {
+    grid-row: 4;
+  }
+  .myBook .catalogHeading h2 {
+    font-size: 22px;
+  }
+}
+
+.bookTitle h1 {
+  min-width: 0;
+}
+.myBook #bookActions a,
+.trainingDesk #actions a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
