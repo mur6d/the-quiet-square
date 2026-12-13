@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://mur6d.github.io/the-quiet-square/"><img src="docs/play.svg" alt="Play Online" width="150"></a>
   &nbsp;
-  <a href="https://github.com/mur6d/the-quiet-square/releases/download/v16.0.0-beta.1/The-Quiet-Square-v16-beta.zip"><img src="docs/download.svg" alt="Download ZIP" width="150"></a>
+  <a href="https://github.com/mur6d/the-quiet-square/archive/refs/tags/v16.0.0-beta.1.zip"><img src="docs/download.svg" alt="Download ZIP" width="150"></a>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@ The app includes the engine, pieces, fonts and lessons. You can use the extracte
 
 ## Installation and saves
 
-[Download v16 beta](https://github.com/mur6d/the-quiet-square/releases/download/v16.0.0-beta.1/The-Quiet-Square-v16-beta.zip), extract the whole ZIP and open **index.html** in a recent browser. Stockfish needs WebAssembly and web workers. For release notes and source code, see the [GitHub release](https://github.com/mur6d/the-quiet-square/releases/tag/v16.0.0-beta.1).
+[Download v16 beta](https://github.com/mur6d/the-quiet-square/archive/refs/tags/v16.0.0-beta.1.zip), extract the ZIP and open **index.html** inside the extracted folder in a recent browser. No build step is needed. Stockfish needs WebAssembly and web workers. The same ZIP is listed as **Source code (zip)** on the [GitHub release](https://github.com/mur6d/the-quiet-square/releases/tag/v16.0.0-beta.1).
 
 On Windows, **start-chess-trainer.bat** starts a local server with Python 3. Use this option for installation as a web app and offline caching. The launcher looks for an existing Studio server first. It uses port 8766 when available, then 8767 or another available local port. Browser storage depends on the address and browser profile. Use the same address to keep your saved lines, board choices and memory reviews. A direct file and a local server may use separate storage.
 
