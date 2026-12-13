@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The Quiet Square · Repository artwork</title>
+<!-- Render at 1280 × 320 for the README, or open brand.html?social at 1280 × 640 for the social preview. -->
+<style>
+@font-face{font-family:News;src:url("../vendor/newsreader.woff2");font-weight:200 800}
+@font-face{font-family:DM;src:url("../vendor/dm-sans.woff2");font-weight:100 1000}
+@font-face{font-family:Mono;src:url("../vendor/dm-mono.woff2")}
+*{box-sizing:border-box}
+body{margin:0}
+.hero{--a:320px;position:relative;overflow:hidden;width:1280px;height:var(--a);display:flex;align-items:center;padding-left:62px;color:#f7f7fc;border-radius:26px;
+ background:radial-gradient(ellipse 58% 106% at 0% -8%, #344d60aa, transparent),radial-gradient(ellipse 58% 105% at 83% 112%, #574077ba, transparent),linear-gradient(112deg,#151c2a 5%,#11141f 45%,#1b2234 90%)}
+.hero:after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #c4dcff40}
+.rings{position:absolute;width:1600px;height:1600px;left:340px;top:calc(50% - 800px);background:repeating-radial-gradient(circle,transparent 0px 30px,#afbfff36 31px,transparent 32px);mask-image:linear-gradient(90deg,transparent 7%,#000 33%,#000 64%,transparent)}
+.logo{display:block;width:138px;height:138px;flex:none;filter:drop-shadow(0 10px 24px #0a102550)}
+.copy{position:relative;z-index:1;display:flex;gap:28px;align-items:center}
+h1{font:490 77px/1.06 News;letter-spacing:-3.2px;margin:0 0 10px;padding-top:9px}
+p{display:flex;align-items:center;gap:17px;font:460 21px DM;letter-spacing:.03em;color:#c5d1e4;margin:0}
+p i{width:4px;height:4px;border-radius:50%;background:#a9e6ce}
+.grid{position:absolute;top:50%;left:calc(100% - 135px);width:816px;height:816px;transform:translate(-50%,-50%) rotate(-14deg);display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);gap:2px;mask-image:linear-gradient(90deg,transparent 7%,#000 28%,#000 84%,transparent)}
+.tile{position:relative;display:grid;place-items:center;background:#9dbeef16;box-shadow:inset 0 0 0 1px #e5eaff12;border-radius:8px}
+.tile.pale{background:linear-gradient(140deg,#9dc9e439,#aaa4eb33)}
+.tile img{width:86%;transform:rotate(14deg);filter:drop-shadow(0 7px 8px #0c0d1d66)}
+.tile.black img{filter:drop-shadow(0 3px 4px #090a1888) drop-shadow(0 0 2px #cccdff98)}
+.tile.lit{background:linear-gradient(128deg,#97e7d75c,#a99aff69);box-shadow:inset 0 0 0 2px #ade6ea94,inset 2px 3px 18px #b5fbf654,0 0 40px #87dfe621}
+.tile.lit:after{content:'';position:absolute;top:95%;left:49%;width:4px;height:192px;border-radius:6px;background:linear-gradient(#9ff3d7,#9ff3d730);box-shadow:0 0 16px #83ecce35}
+.tile.start{background:#97e7d728}
+.tile.start:before{content:'';width:16px;height:16px;border-radius:50%;background:#95e1d4ab}
+.hero.social{--a:640px;padding-left:88px;border-radius:0}
+.social .copy{flex-direction:column;align-items:flex-start;gap:35px}
+.social .logo{width:154px;height:154px;margin-left:-4px}
+.social h1{font-size:91px;margin-bottom:20px}
+.social p{font-size:26px}
+.social .grid{left:calc(100% - 128px);top:calc(50% + 38px);width:1024px;height:1024px}
+.social .tile.lit:after{height:248px}
+</style>
+<section class="hero"><div class="rings"></div><div class="copy">
+<img class="logo" src="../icons/app-icon.svg"/>
+<div><h1>The Quiet Square</h1><p>Openings<i></i>Middlegame plans<i></i>Endgames</p></div>
+</div><div class="grid"></div></section>
+<script>
+const root=document.querySelector('.hero'), grid=root.querySelector('.grid');
+if(location.search)root.classList.add('social');
+const pieces={c6:'bN',c5:'bB',c4:'wB',e4:'wP',e5:'bP',b4:'wP',f3:'wN',a7:'bP',b7:'bP',c7:'bP',d7:'bP',f7:'bP',a2:'wP',c2:'wP',d2:'wP',f2:'wP',g2:'wP',d8:'bQ',e8:'bK',c8:'bB',d1:'wQ',e1:'wK',c1:'wB',a1:'wR',b1:'wN'};
+for(let i=0;i<64;i++){
+ const sq='abcdefgh'[i%8]+(8-Math.floor(i/8)),p=pieces[sq],cell=document.createElement('div');
+ cell.className='tile '+((i%8+Math.floor(i/8))%2?'':'pale ')+(p?.startsWith('b')?'black ':'')+(sq==='b4'?'lit':sq==='b2'?'start':'');
+ if(p){const img=new Image();img.src='../assets/pieces/cburnett/'+p+'.svg';cell.append(img)}
+ grid.append(cell)
+}
+</script>

@@ -1,5 +1,5 @@
 // Generated with tools/cache.cjs
-const CACHE='quiet-square-studio-57620e89ca';
+const CACHE='quiet-square-studio-56e81ff12f';
 const CORE=[
   "./",
   "./LICENSE",

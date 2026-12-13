@@ -47,4 +47,4 @@ To compile the engine independently, use the pinned source above and the [upstre
 
 ## Chess pieces
 
-The local [piece set credits](assets/pieces/README.md) identify the authors, source and license of every SVG set. The knight in the navigation bar is the white knight from Colin M. L. Burnett's set.
+The local [piece set credits](assets/pieces/README.md) identify the authors, source and license of every SVG set. The knight in the navigation bar and the board illustrations in the README banner and social preview use Colin M. L. Burnett's pieces. The original SVGs are included in [assets/pieces/cburnett](assets/pieces/cburnett). The [banner source](tools/brand.html) includes the layout for both images.

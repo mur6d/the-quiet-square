@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="44" viewBox="0 0 166 44" role="img" aria-label="Play Online">
+  <defs><linearGradient id="button"><stop stop-color="#d0c2ff"/><stop offset="1" stop-color="#a4d4f7"/></linearGradient></defs>
+  <rect x=".5" y=".5" width="165" height="43" rx="12" fill="url(#button)" stroke="#928bcb"/>
+  <path d="M22 14L35 22 22 30Z" fill="#191b36" stroke="#191b36" stroke-width="2" stroke-linejoin="round"/>
+  <text x="94" y="28" font-family="Verdana, sans-serif" fill="#181931" font-weight="bold" font-size="16" text-anchor="middle">Play Online</text>
+</svg>

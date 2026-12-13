@@ -1,20 +1,34 @@
-# The Quiet Square
+[![The Quiet Square — chess openings, middlegame plans and endgames](docs/banner.png)](https://mur6d.github.io/the-quiet-square/)
 
-**v16 beta** · An offline chess trainer for learning an opening and playing the position it leads to.
+<p align="center">
+  <a href="https://mur6d.github.io/the-quiet-square/"><img src="docs/play.svg" alt="Play Online" width="150"></a>
+  &nbsp;
+  <a href="https://github.com/mur6d/the-quiet-square/releases/download/v16.0.0-beta.1/The-Quiet-Square-v16-beta.zip"><img src="docs/download.svg" alt="Download ZIP" width="150"></a>
+</p>
 
-Study a variation as White or Black, try it from memory, then play the middlegame against Stockfish. The library contains 101 distinct lines in 30 opening families, including three mating traps. There are also 22 guided endgames.
+<p align="center">
+  <a href="https://github.com/mur6d/the-quiet-square/releases/tag/v16.0.0-beta.1"><img src="docs/version.svg" alt="Version v16 beta"></a>
+  <a href="LICENSE"><img src="docs/license.svg" alt="License GPL-3.0"></a>
+  <a href="#installation-and-saves"><img src="docs/offline.svg" alt="Offline ready"></a>
+</p>
 
-![Home with the Evans Gambit, review progress and training modes](docs/home.png)
+**The Quiet Square** is a free chess trainer that lets you keep playing when the opening lesson ends. Learn a variation as White or Black, recall it without hints, then try your middlegame plan against Stockfish. No account or ads.
+
+**30 opening families** · **101 lines** including three mating traps · **22 guided endgames**
 
 ## Start playing
 
-1. Download the ZIP and extract the whole folder. Open **index.html** in a recent browser. Stockfish needs WebAssembly and web workers.
-2. Try the featured Evans Gambit or open **Openings** to choose your side and line.
-3. Follow the arrows, then open **Middlegame plan** to compare both sides’ goals. Choose **Play from here** to continue against the bot.
+1. [Open the trainer](https://mur6d.github.io/the-quiet-square/) or jump straight into the [Evans Gambit as White](https://mur6d.github.io/the-quiet-square/trainer.html?family=0&line=1&side=w).
+2. Follow the arrows. Open **Middlegame plan** to compare both sides’ goals and see the key square.
+3. Choose **Play from here** to face Stockfish. You can preview up to three continuations and save your favorite as a repertoire branch.
+
+![Home with the Evans Gambit, review progress and training modes](docs/home.png)
 
 The app includes the engine, pieces, fonts and lessons. You can use the extracted copy without a server or an internet connection. The hosted version caches the app on first load.
 
 ## Installation and saves
+
+[Download v16 beta](https://github.com/mur6d/the-quiet-square/releases/download/v16.0.0-beta.1/The-Quiet-Square-v16-beta.zip), extract the whole ZIP and open **index.html** in a recent browser. Stockfish needs WebAssembly and web workers. For release notes and source code, see the [GitHub release](https://github.com/mur6d/the-quiet-square/releases/tag/v16.0.0-beta.1).
 
 On Windows, **start-chess-trainer.bat** starts a local server with Python 3. Use this option for installation as a web app and offline caching. The launcher looks for an existing Studio server first. It uses port 8766 when available, then 8767 or another available local port. Browser storage depends on the address and browser profile. Use the same address to keep your saved lines, board choices and memory reviews. A direct file and a local server may use separate storage.
 
